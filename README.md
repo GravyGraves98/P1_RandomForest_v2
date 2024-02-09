@@ -1,93 +1,84 @@
-# P1_RandomForest_v2
+# P1_RandomForests
 
+## Project Collaborators
+Ester Aguilera, Jacob Graves and Manju Bhusal
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
+Currently, this README is meant for developer use only.
+***
+## How to set up the project locally
+We will be utilizing the following:
+- Python 3.12.1
+- Pycharm 2022.2.5 (Community Edition)
+- Pandas 2.2.0 (install/add on Pycharm)
+- Numpy 1.26.3 (install/add on Pycharm)
+- Scipy 1.12.0 (install/add on Pycharm)
+- scikit-learn 1.4.0 (install/add on Pycharm)
+- pip (if you don't already have it; steps below)
+```commandline
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+python3 get-pip.py
+pip --version
 ```
-cd existing_repo
-git remote add origin https://lobogit.unm.edu/eaguilera/p1_randomforest_v2.git
-git branch -M main
-git push -uf origin main
+- Kaggle API 1.6.5 (installation below)
+  - Go to https://www.kaggle.com/settings/account and "create a new API token".
+  - This will download a kaggle.json file you will need. 
+  - Commands below are for Mac/Linux but process should be similar for Windows.
+  - Line 1 installs kaggle; if you get permission errors, try: ```pip install --user kaggle```.
+  - Line 2 is to move the kaggle.json file you downloaded to ~/.kaggle/kaggle.json.
+  - Line 3 is to ensure that other users of your computer do not have read access to your credentials.
+  - Line 4 is to ensure your have the correct API version.
+```commandline
+pip install kaggle
+mv ~/Downloads/kaggle.json ~/.kaggle/kaggle.json
+chmod 600 ~/.kaggle/kaggle.json
+kaggle --version
 ```
 
-## Integrate with your tools
+**To install or add packages on Pycharm**, go to Pycharm's
+settings and type in "interpreter"; select "python interpreter"
+which should show you a list of your currently added python packages.
+Here you can install any packages your missing. Some packages may already 
+installed and only need to be added.
 
-- [ ] [Set up project integrations](https://lobogit.unm.edu/eaguilera/p1_randomforest_v2/-/settings/integrations)
 
-## Collaborate with your team
+**Clone the project repo** using the lobogit repo URL (ssh/https).
+Remember to always pull before pushing anything to prevent version 
+conflicts & please add a commit message to all commits.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+In order to **download the project data** you must first install the Kaggle API.
+After you've done all the steps, on the terminal, navigate to where you want to 
+dump the data files and run the following command:
+```commandline
+kaggle competitions download -c cs429529-project1-random-forests
+```
 
-## Test and Deploy
+***If you have any issues setting up the environment, please DM 
+me on discord. - Ester***
+## Tools we are allowed to use:
+- Pandas library to deal with our data
+- train_test_split or other data split methods from skleanr.model_selection
+  (**we will be using scikit-learn** instead of skleanr since the latter is a 
+   deprecated library)
+- Any visualization tool or analysis library to obtain insights from your 
+results
+- scipy.stats.chi2.ppf
 
-Use the built-in continuous integration in GitLab.
+## Project goal
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Code the following from scratch:
+- Decision tree that uses IG as split criterium and chi square as alternate 
+termination rule.
+- Implement Information Gain (IG) with: 1. Entropy, 2. Gini Index, 3. Misclassification Error
+- Implement a random forest based on your decision tree and any criteria 
+of your choosing.
+
+Perform the following experiments:
+
+1. Compare & contrast the trees built by IG with entropy, gini index & ME, 
+in terms of their structural properties and accuracy. Include for example 
+maximum depth, average depth, average accuracy, etc.
+2. Use chi-square as a termination rule with alpha = 0.01, 0.05, 0.1, 0.25, 
+0.5, 0.9. Compare & contrast the resulting trees.
 
 ***
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

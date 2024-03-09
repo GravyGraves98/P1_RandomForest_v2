@@ -9,8 +9,8 @@ from helper_functions import *
 
 # Program Version 3.56
 def main():
-    # READ IN FILES
-    # todo: add in config file + read_config()
+
+    # Read in files
     config = read_config("configuration_files/config1.yaml")
     df_train_val = pd.read_csv("data/input/train.csv")
     df_test = pd.read_csv("data/input/test.csv")
@@ -32,7 +32,6 @@ def main():
 
     accuracy = None
     run_ID = random.randint(1, 10000)
-    print("Run ID: ", run_ID)
 
     # todo: one last round of renaming variables
     if action_type == "validate":
@@ -78,8 +77,6 @@ def main():
     else:
         print("Action type ERROR\n")
 
-    print("Accuracy: ", accuracy)
-    # todo: add in print_run_report(config, accuracy, run_ID)
     print_run_report(config, accuracy, run_ID)
 
 

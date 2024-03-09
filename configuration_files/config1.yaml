@@ -1,0 +1,8 @@
+action_type: "validate"
+model_type: "decision_tree"
+ig_type: "entropy"
+alpha_level: "0.05"
+min_sample_split: 10
+max_depth: 45
+num_features: 5
+num_trees: 1

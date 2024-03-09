@@ -1,11 +1,52 @@
 # P1_RandomForests
-
-## Project Collaborators
-Ester Aguilera, Jacob Graves and Manju Bhusal
-
-Currently, this README is meant for developer use only.
+## How to run the program
+Include steps on how to run the program for the 
+testers and where to specify path to the
+dataset.
+1. Make sure environment is appropriately set up. (incomplete)
+2. In **configuration_files** directory, adjust parameters to
+desired setting in config1.yaml file. The values you chose must 
+follow these guidelines otherwise you will get a **ValueError**:
+- action_type must be one of the following: ["test", "validate"]
+- model_type must be one of the following: ["decision_tree", "random_forest"]
+- ig_type must be one of the following: ["entropy", "mis_error", "gini"]
+- alpha_level must be a float in the range [0.01 - 0.9]
+- min_sample_split must be an int in the range [2 - 40]
+- max_depth must be an int in the range [1 - 100]
+- num_features must be an int in the range [1 - 20]
+- num_trees must be an int in the range [1 - 50] 
+***(set to 1 if model_type=decision_tree)*** 
+3. **IMPORTANT!!**: to alternate between using the entire
+dataset and just a fraction of it, please manually change
+this portion of the code inside the *process_data* function
+in the *helperlib.py* file: `selected_rows = df.iloc[:len(df) // 70]`
+4. Make sure to *save* your changes to the config file, once you've
+done this, you only need to run the main.py file as normal and the
+program will tell you what action you are running early on and
+once the program finishes it will print out a program run report
+to the terminal which will verify the config settings you ran
+the program runtime, and if applicable, it will output accuracy.
 ***
-## How to set up the project locally
+## File Manifest
+Describe each file in our program with one sentence.
+1. main:
+2. dt_classifier:
+3. rt_classifier:
+4. helper_functions:
+
+## Project Collaborators and Contributions
+#### Team Name: Group 10
+#### Ester: 
+#### Jacob:
+#### Manju:
+
+## Kaggle Submission
+- Kaggle Score (of final entry)
+- Team Name on Kaggle 
+- Accuracy 
+- Date Run (of final entry)
+***
+## For Devs: How to set up the project locally
 We will be utilizing the following:
 - Python 3.12.1
 - Pycharm 2022.2.5 (Community Edition)
@@ -81,4 +122,46 @@ maximum depth, average depth, average accuracy, etc.
 0.5, 0.9. Compare & contrast the resulting trees.
 
 ***
+
+## Major Changes in Version 2.0
+1. Most function names have been changed
+2. Functions that could be moved outside of Decision Tree file have begun to be moved into
+a helper_functions file. 
+3. Previously our program was using entropy to calculate the parent's impurity for both
+gini and misclassification error which was very wrong of course so that was corrected, however,
+it created major issues when running the program using mis_error. More details in #3.
+4. **representative_class()/_most_common_label()** now handles cases where y is empty in which
+case it will return the most common class. This issue only happened whenever we ran a corrected
+version of our program using ig_type=mis_error. The issue never happened with gini index or
+entropy.
+
+
+## Program Flow
+
+    # PROCESS DATA:
+    # (1) Split data into: IDs, Cat. features, Num. features, Classes
+    # (2) Imputate numerical & categorical features
+    # (3) Encode categorical features
+    # (4) Concatenate num + cat features back into one
+    # (5) TODO: attach IDs back to corresponding rows of features/classes
+    # (6) Split data into "train" and "test" 
+    # MAKE DTs -> TRAIN -> PREDICT -> TEST ACCURACY
+    # TESTING ACCURACY:
+    # 1. Calculate the True Negative(TN), FalsePositive(FP), FalseNegative (FN)
+    #    and TruePositive(TP) and put them in an array
+    # 2. Calculate True Positive Rate(TPR) and True Negative Rate(TNR)
+    # 3. Calculate Balanced Accuracy
+    # Process is available to be implemented via entropy, mis. class error
+    # and gini index.
+
+
+    # Random Forest
+    # TRAIN:
+    # - Get a subset of the dataset
+    # - Create a DT
+    # - Repeat for as many times as the number of trees
+    # TEST:
+    # - Get the predictions from each tree
+    # - Classification: hold a majority vote
+    # - Regression: get the mean of the predictions
 

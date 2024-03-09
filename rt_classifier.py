@@ -4,8 +4,9 @@ from dt_classifier import DecisionTree
 
 
 class RandomForest:
-    def __init__(self, ig_type, node_split_min, max_depth, num_features, num_trees):
+    def __init__(self, ig_type, alpha_level, node_split_min, max_depth, num_features, num_trees):
         self.ig_type = ig_type
+        self.alpha_level = alpha_level
         self.node_split_min = node_split_min
         self.max_depth = max_depth
         self.num_features = num_features
@@ -24,8 +25,8 @@ class RandomForest:
                                           n_samples=len(X_train), random_state=42)
             # 2. Use samples to create n Decision Trees
             dt_model = DecisionTree(X_sample, y_sample, ig_type=self.ig_type,
-                                    node_split_min=self.node_split_min,
-                                    max_depth=self.max_depth, num_features=self.num_features)  # TRAIN
+                                    alpha_level=self.alpha_level, node_split_min=self.node_split_min,
+                                    max_depth=self.max_depth, num_features=self.num_features)
 
             # We will use the full X_validate dataset for each tree
             predictions = dt_model.predict(X_validation)

@@ -1,5 +1,5 @@
-action_type: "validate"
-model_type: "decision_tree"
+action_type: "test"
+model_type: "random_forest"
 ig_type: "entropy"
 alpha_level: "0.05"
 min_sample_split: 10

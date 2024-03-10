@@ -91,6 +91,7 @@ def process_data(df, mode):
 
     return X, y, trans_ID
 
+
 # Calculating the balanced accuracy using Confusion Matrix
 def calc_balanced_accuracy(y_true, y_pred):
     conf_matrix = metrics.confusion_matrix(y_true, y_pred)
@@ -114,6 +115,7 @@ def calc_balanced_accuracy(y_true, y_pred):
  -Miss-classification Error
  -Entropy
 """
+
 
 def calc_gini(y):
     hist = np.bincount(y)
@@ -140,6 +142,8 @@ def calc_entropy(y):
 # If a node is more homogeneous than another (larger number) it
 # will split at that node and continue down the tree.
 """
+
+
 def chi_square(obs):
     total = np.sum(obs)
     expec = np.full_like(obs, total / len(obs))
@@ -163,7 +167,6 @@ def should_split(attribute_values, class_labels, alpha_level):
         return True  # Continue splitting
 
 
-# todo: remove X as a parameter cause it's not being used
 def calc_info_gain(impurity, X, y, selected_feature, threshold):
     # Create children & calculate their weighted avg. impurity
     left_idxs = np.where(selected_feature <= threshold)[0]
@@ -199,8 +202,6 @@ def calc_info_gain(impurity, X, y, selected_feature, threshold):
     return information_gain
 
 
-# todo: ESTER -> try to see if we can use a different way of
-#  doing representative_class - maybe without using Counter
 def representative_class(y):
     # In the case of our dataset, the majority class is '0' so that is what
     # we are returning

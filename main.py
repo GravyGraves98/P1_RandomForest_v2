@@ -33,7 +33,6 @@ def main():
     accuracy = None
     run_ID = random.randint(1, 10000)
 
-    # todo: one last round of renaming variables
     if action_type == "validate":
         if model_type == "decision_tree":
             print("Training Decision Tree Classifier in VALIDATE mode...")

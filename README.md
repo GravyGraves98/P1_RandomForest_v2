@@ -37,7 +37,7 @@ Describe each file in our program with one sentence.
 ## Project Collaborators and Contributions
 #### Team Name: Group 10
 #### Ester: 
-#### Jacob:
+#### Jacob: Implemented each form of information gain and chi-square. Implemented parallelization into build_tree function to run faster.
 #### Manju:
 
 ## Kaggle Submission

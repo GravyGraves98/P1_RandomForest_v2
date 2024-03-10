@@ -106,7 +106,14 @@ def calc_balanced_accuracy(y_true, y_pred):
     return balanced_accuracy
 
 
-# todo: JACOB -> go over all of info gain helper functions
+"""
+ This section is the different forms of information gain utilized by the decision trees
+ and random forest. Each for determines a different level of info gain.
+ The three forms we use are.
+ -Gini Index
+ -Miss-classification Error
+ -Entropy
+"""
 def calc_gini(y):
     hist = np.bincount(y)
     ps = hist / len(y)
@@ -127,6 +134,11 @@ def calc_entropy(y):
     return -np.sum(ps * np.log(ps + 1e-12))
 
 
+"""
+# Chi-Square is the formula that is used to split the child nodes.
+# If a node is more homogeneous than another (larger number) it
+# will split at that node and continue down the tree.
+"""
 def chi_square(obs):
     total = np.sum(obs)
     expec = np.full_like(obs, total / len(obs))

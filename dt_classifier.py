@@ -33,6 +33,25 @@ class DecisionTree:
     def is_pure(labels):
         return len(np.unique(labels)) == 1
 
+
+    """
+    Builds a decision tree recursively using the given training data (X, y).
+
+    Parameters:
+        - X: numpy array, shape (n_samples, n_features)
+            The feature matrix of training samples.
+        - y: numpy array, shape (n_samples,)
+            The target labels corresponding to X.
+
+    Returns:
+        - node: DecisionTree.Node object
+            The root node of the constructed decision tree.
+
+    The function recursively splits the data based on the features and thresholds that maximize information gain.
+    It stops splitting when one of the stopping criteria is met: when the tree reaches the maximum depth specified,
+    when the node size is smaller than the minimum split size, or when all samples in a node belong to the same class.
+    This function utilizes parallelization to speed up the process of building.
+    """
     def build_tree(self, X, y):
         # Increment depth at start of each call
         self.current_depth += 1

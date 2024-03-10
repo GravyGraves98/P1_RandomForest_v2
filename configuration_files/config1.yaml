@@ -4,5 +4,5 @@ ig_type: "entropy"
 alpha_level: "0.05"
 min_sample_split: 10
 max_depth: 45
-num_features: 5
-num_trees: 1
+num_features: 10
+num_trees: 5

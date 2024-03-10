@@ -1,9 +1,8 @@
 # P1_RandomForests
 ## How to run the program
-Include steps on how to run the program for the 
-testers and where to specify path to the
-dataset.
-1. Make sure environment is appropriately set up. (incomplete)
+
+1. Make sure coding environment is appropriately set up (all libraries
+   are at the top of each python file).
 2. In **configuration_files** directory, adjust parameters to
 desired setting in config1.yaml file. The values you chose must 
 follow these guidelines otherwise you will get a **ValueError**:
@@ -16,27 +15,59 @@ follow these guidelines otherwise you will get a **ValueError**:
 - num_features must be an int in the range [1 - 20]
 - num_trees must be an int in the range [1 - 50] 
 ***(set to 1 if model_type=decision_tree)*** 
-3. **IMPORTANT!!**: to alternate between using the entire
-dataset and just a fraction of it, please manually change
-this portion of the code inside the *process_data* function
-in the *helperlib.py* file: `selected_rows = df.iloc[:len(df) // 70]`
-4. Make sure to *save* your changes to the config file, once you've
-done this, you only need to run the main.py file as normal and the
-program will tell you what action you are running early on and
-once the program finishes it will print out a program run report
-to the terminal which will verify the config settings you ran
-the program runtime, and if applicable, it will output accuracy.
+3. Once you had set your configurations, make sure to *save* your 
+changes to the config file, once you've done this, you only need to 
+run the main.py file as normal and the program will tell you what 
+action you are running early on and once the program finishes it will 
+print out a program run report to the terminal which will verify the 
+config settings you ran the program runtime, and if applicable, it will 
+output accuracy.
+4. To access the input dataset, go to the data\input. To access any output
+the program generates, go to data\output within the data folder of this project.
+The program is set up to read in files from the input folder, however, if you
+utilize a different file than the provided train.csv and test.csv, you will need
+to manually change this in main.py.
 ***
 ## File Manifest
 Describe each file in our program with one sentence.
-1. main:
-2. dt_classifier:
-3. rt_classifier:
-4. helper_functions:
+1. main: This file trains and evaluates Decision Tree and Random 
+Forest classifiers for fraud detection, handling data processing, model 
+configuration, and prediction output based on YAML configuration files.
+2. dt_classifier: This file defines a Decision Tree classifier class, 
+capable of building decision trees for binary or multiclass classification 
+tasks by recursively splitting training data to maximize information gain and 
+utilizing parallelization for optimal threshold finding.
+3. rt_classifier: This file implements a RandomForest class that constructs 
+a random forest classifier by bootstrapping training data to train multiple 
+Decision Tree models, and predicts outcomes on validation data through majority 
+voting among the ensemble of trees.
+4. helper_functions: This file provides utility functions for reading 
+configurations, data processing, calculating information gain, balanced accuracy, 
+and chi-square statistics, and it supports operations for decision trees and random 
+forests in machine learning tasks.
 
 ## Project Collaborators and Contributions
-#### Team Name: Group 10
+#### Team Name: We don't have a team name but on Kaggle, "Ester Aguilera" submitted for the team
 #### Ester: 
+- Created and set up repo and development environment. 
+- Organized and led team meetings every week. 
+- Authored all content in README except for my teammates 
+  list of contributions below this. 
+- Kept record of and created all tests for this project. 
+- Performed significant testing in all stages of project. 
+- Set up our report and it's sections based on rubric. 
+- Wrote the following sections in report: 2.2, 3 and part
+  of 4.1 and part of 4.2
+- Performed information gain experiments for project. 
+- Wrote data visualization code for experiments 
+  (experiments_visualization.ipynb) 
+- Wrote the following code: 
+  - all of main.py (Jacob wrote code to write results 
+  from test.csv to new and appropriately formatted csv file) 
+  - rt_classifier (collaboration with Manju) 
+  - dt_classifer: Decision Tree class and all of its 
+  methods (Jacob parallelized code in build_tree, 
+  Manju wrote Node class)
 #### Jacob: 
 - Implemented each form of information gain and chi-square. 
 - Implemented parallelization into build_tree function to run faster.
@@ -52,10 +83,10 @@ Describe each file in our program with one sentence.
   - rt_classifier: Written all the code for random forest in collaboration with  Ester from the beginning.
 
 ## Kaggle Submission
-- Kaggle Score (of final entry)
-- Team Name on Kaggle 
-- Accuracy 
-- Date Run (of final entry)
+- Kaggle Score (of final entry) : 0.70283
+- Team Name on Kaggle : "Ester Aguilera"
+- Accuracy : 0.70283
+- Date Run (of final entry) : 03/09/24
 ***
 ## For Devs: How to set up the project locally
 We will be utilizing the following:

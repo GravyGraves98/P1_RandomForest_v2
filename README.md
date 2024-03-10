@@ -45,7 +45,7 @@ Describe each file in our program with one sentence.
 #### Manju:
 - Participated in every meeting for brainstorming ideas.
 - Performed significant testing for both decision tree and Ramdom forest for tuning hyperparamters.
-- Wrote the 4.1 section of report
+- Wrote the 4.1 Improving Accuracy section of report
 - Wrote down the following code:
   - dt_classifier: Node class
   - helper_function: calc_balanced_accuracy

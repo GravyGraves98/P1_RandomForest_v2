@@ -91,7 +91,7 @@ def process_data(df, mode):
 
     return X, y, trans_ID
 
-
+# Calculating the balanced accuracy using Confusion Matrix
 def calc_balanced_accuracy(y_true, y_pred):
     conf_matrix = metrics.confusion_matrix(y_true, y_pred)
     # print(conf_matrix)
@@ -104,7 +104,6 @@ def calc_balanced_accuracy(y_true, y_pred):
     TNR = TN / (TN + FP)
     balanced_accuracy = (TPR + TNR) / 2
     return balanced_accuracy
-
 
 # todo: JACOB -> go over all of info gain helper functions
 def calc_gini(y):

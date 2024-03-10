@@ -39,6 +39,13 @@ Describe each file in our program with one sentence.
 #### Ester: 
 #### Jacob:
 #### Manju:
+- Participated in every meeting for brainstorming ideas.
+- Performed significant testing for both decision tree and Ramdom forest for tuning hyperparamters.
+- Wrote the 4.1 section of report in collaboration with Ester and section 5 alone.
+- Wrote down the following code:
+  - dt_classifier: Node class
+  - helper_function: calc_balanced_accuracy
+  - rt_classifier: Written all the code for random forest in collaboration with  Ester from the beginning.
 
 ## Kaggle Submission
 - Kaggle Score (of final entry)

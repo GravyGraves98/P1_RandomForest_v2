@@ -37,7 +37,11 @@ Describe each file in our program with one sentence.
 ## Project Collaborators and Contributions
 #### Team Name: Group 10
 #### Ester: 
-#### Jacob: Implemented each form of information gain and chi-square. Implemented parallelization into build_tree function to run faster.
+#### Jacob: 
+- Implemented each form of information gain and chi-square. 
+- Implemented parallelization into build_tree function to run faster.
+- Wrote 2.2 Different Alpha Values for Chi-Square Calculation in Project Report
+- Wrote 4.2 Improving Performance in Project Report
 #### Manju:
 - Participated in every meeting for brainstorming ideas.
 - Performed significant testing for both decision tree and Ramdom forest for tuning hyperparamters.

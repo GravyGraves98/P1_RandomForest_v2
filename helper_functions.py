@@ -105,9 +105,6 @@ def calc_balanced_accuracy(y_true, y_pred):
     balanced_accuracy = (TPR + TNR) / 2
     return balanced_accuracy
 
-<<<<<<< HEAD
-# todo: JACOB -> go over all of info gain helper functions
-=======
 
 """
  This section is the different forms of information gain utilized by the decision trees
@@ -117,7 +114,7 @@ def calc_balanced_accuracy(y_true, y_pred):
  -Miss-classification Error
  -Entropy
 """
->>>>>>> 725465a99063428421ad1fa6379db68dd024cfa2
+
 def calc_gini(y):
     hist = np.bincount(y)
     ps = hist / len(y)
